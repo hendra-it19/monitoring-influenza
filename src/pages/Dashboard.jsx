@@ -57,7 +57,7 @@ const Dashboard = () => {
 
   // Determine styles based on category
   const getCategoryStyles = (category) => {
-    switch(category?.toLowerCase()) {
+    switch (category?.toLowerCase()) {
       case 'warning':
       case 'bahaya':
       case 'tinggi':
@@ -86,13 +86,13 @@ const Dashboard = () => {
             <p className="text-center text-slate-500 dark:text-slate-400 mb-6 text-sm px-2">Please enter your name to personalize your monitoring dashboard.</p>
             <form onSubmit={handleSaveName} className="space-y-4">
               <div>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   autoFocus
                   required
                   value={inputName}
                   onChange={(e) => setInputName(e.target.value)}
-                  placeholder="e.g. Dr. Hendra" 
+                  placeholder="e.g. Dr. Yudi"
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-center"
                 />
               </div>
@@ -114,18 +114,18 @@ const Dashboard = () => {
             <h2 className="text-2xl font-bold text-center text-slate-900 dark:text-white mb-2">Change Name?</h2>
             <p className="text-center text-slate-500 dark:text-slate-400 mb-6 text-sm px-2">Are you sure you want to change your current profile name?</p>
             <div className="flex gap-3">
-              <button 
-                onClick={() => setShowConfirmModal(false)} 
+              <button
+                onClick={() => setShowConfirmModal(false)}
                 className="w-1/2 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all"
               >
                 Cancel
               </button>
-              <button 
+              <button
                 onClick={() => {
                   setShowConfirmModal(false);
                   setInputName(userName);
                   setShowNameModal(true);
-                }} 
+                }}
                 className="w-1/2 bg-primary text-white font-semibold py-3 rounded-xl shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all"
               >
                 Yes, Change
@@ -143,7 +143,7 @@ const Dashboard = () => {
             <span className="text-lg font-bold text-slate-900 dark:text-slate-100">Vitals Monitor</span>
           </div>
           <div className="flex items-center">
-            <button 
+            <button
               onClick={() => setShowConfirmModal(true)}
               title="Change Name"
               className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold border border-primary/20 hover:bg-primary/20 transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
@@ -159,10 +159,10 @@ const Dashboard = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
             <div>
               <p className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">ID: #9824 • Ward 4B</p>
-              <h1 className="font-h1 text-h1 text-on-surface truncate max-w-[300px] md:max-w-none">Good morning, <br className="md:hidden"/>{userName || 'User'}</h1>
+              <h1 className="font-h1 text-h1 text-on-surface truncate max-w-[300px] md:max-w-none">Good morning, <br className="md:hidden" />{userName || 'User'}</h1>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 self-start md:self-auto">
-              <button 
+              <button
                 onClick={() => navigate('/log')}
                 className="flex items-center gap-2 bg-surface-container-high hover:bg-surface-variant text-on-surface px-4 py-2 rounded-full border border-surface-variant/40 shadow-sm transition-all text-sm font-semibold"
               >
@@ -185,7 +185,7 @@ const Dashboard = () => {
                   <span className="material-symbols-outlined text-error" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
                   Heart Rate
                 </h3>
-                <div className={`w-3 h-3 rounded-full bg-error shadow-[0_0_12px_rgba(186,26,26,0.8)] ${data.bpm > 0 ? 'animate-pulse' : ''}`} style={{ animationDuration: data.bpm > 0 ? `${60/data.bpm}s` : '1s' }}></div>
+                <div className={`w-3 h-3 rounded-full bg-error shadow-[0_0_12px_rgba(186,26,26,0.8)] ${data.bpm > 0 ? 'animate-pulse' : ''}`} style={{ animationDuration: data.bpm > 0 ? `${60 / data.bpm}s` : '1s' }}></div>
               </div>
               <div className="flex items-end gap-2 mb-6 relative z-10">
                 <div className="text-5xl md:text-6xl font-bold tracking-tight text-error leading-none">{data.bpm}</div>
@@ -195,7 +195,7 @@ const Dashboard = () => {
                   <span className="font-label-md text-label-md">Live</span>
                 </div>
               </div>
-              
+
               {/* Dynamic SVG Animation based on BPM */}
               <div className="w-full h-32 absolute bottom-0 left-0 right-0 z-0 opacity-80 overflow-hidden flex items-end">
                 <svg className="w-[200%] h-full" preserveAspectRatio="none" viewBox="0 0 200 40">
@@ -206,7 +206,7 @@ const Dashboard = () => {
                     </linearGradient>
                   </defs>
                   <g style={{
-                    animation: data.bpm > 0 ? `slide ${60/data.bpm * 2}s linear infinite` : 'none',
+                    animation: data.bpm > 0 ? `slide ${60 / data.bpm * 2}s linear infinite` : 'none',
                     transformOrigin: 'center'
                   }}>
                     <path d="M0,30 C10,30 15,30 20,30 L25,5 L30,35 L35,30 C45,30 50,30 55,30 L60,15 L65,35 L70,30 C80,30 90,30 100,30 C110,30 115,30 120,30 L125,5 L130,35 L135,30 C145,30 150,30 155,30 L160,15 L165,35 L170,30 C180,30 190,30 200,30 L200,40 L0,40 Z" fill="url(#hrGradient)"></path>
@@ -214,7 +214,8 @@ const Dashboard = () => {
                   </g>
                 </svg>
               </div>
-              <style dangerouslySetInnerHTML={{__html: `
+              <style dangerouslySetInnerHTML={{
+                __html: `
                 @keyframes slide {
                   0% { transform: translateX(0); }
                   100% { transform: translateX(-50%); }
@@ -236,10 +237,10 @@ const Dashboard = () => {
                   <span className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-on-surface leading-none break-all">{data.suhu}</span>
                   <span className="font-h3 text-h3 text-on-surface-variant mb-1 shrink-0">°C</span>
                 </div>
-                <div className="font-body-md text-body-md text-outline mt-2 truncate">{(data.suhu * 9/5 + 32).toFixed(1)} °F</div>
+                <div className="font-body-md text-body-md text-outline mt-2 truncate">{(data.suhu * 9 / 5 + 32).toFixed(1)} °F</div>
                 {/* Simplified Visual Indicator */}
                 <div className="w-full h-1.5 bg-surface-variant rounded-full mt-4 overflow-hidden flex">
-                  <div className="h-full bg-primary transition-all duration-500" style={{ width: `${Math.min((data.suhu/40)*100, 100)}%` }}></div>
+                  <div className="h-full bg-primary transition-all duration-500" style={{ width: `${Math.min((data.suhu / 40) * 100, 100)}%` }}></div>
                 </div>
               </div>
             </div>
